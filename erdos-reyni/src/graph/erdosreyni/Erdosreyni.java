@@ -1,14 +1,15 @@
-package graph.zufall;
+package graph.erdosreyni;
 
 import graph.Graph;
 import java.util.ArrayList;
+import java.util.Random;
 import liste.Liste;
 
-// Ein Zufallsgraph ist eine Art Graph mit n Knoten, bei dem jede
+// Ein Erdosreyni ist eine Art Graph mit n Knoten, bei dem jede
 // Kante ganz zufällig erzeugt ist. Gegeben die Anzahl von Knoten und
 // die Wahrscheinlichkeit p, jedes Paar von Knoten eine Kante zu
 // tragen, baue den Graphen.
-public class Zufallsgraph {
+public class Erdosreyni {
 
     // n: Anzahl von Knoten
     // Nehme alle Paare von Knoten.  Ein ungerichteter Graph besitzt
@@ -17,7 +18,7 @@ public class Zufallsgraph {
     // z.B.
     // Die Zahl n ergibt die liste von Paaren:
     // [[0,1],[0,2],[1,2]]
-    private static ArrayList<int[]> nehmePaare(int n, double p) {
+    static ArrayList<int[]> nehmePaare(Random r, int n, double p) {
 
 	// Wir kennen schon die Größe eines Paars: 2.  Aber wir kennen
 	// nicht schon die Anzahl der Paare, also wir brauchen ein
@@ -27,14 +28,14 @@ public class Zufallsgraph {
 	for (int i = 0; i < n; i++) {
 	    for (int j = i; j < n; j++) {
 		if (i != j) {
-		    double r = Math.random();
+		    double zuf = r.nextDouble();
 
 		    // Würfe eine "Münze," die Wahrscheinlichkeit p hat.
 		    // Falls "ja," setze eine neue Kante [i,j] ein.
 		    // Falls "nein," tue nichts.
-		    if (r < p) {
+		    if (zuf < p) {
 			paare.add(new int[] {i,j});
-		    }    
+		    }
 		}
 	    }
 	}
@@ -42,8 +43,8 @@ public class Zufallsgraph {
 	return paare;
     }
 
-    public static int[][] nehmePaareArray(int n, double p) {
-	ArrayList<int[]> paareAL = Zufallsgraph.nehmePaare(n, p);
+    public static int[][] nehmePaareArray(Random r, int n, double p) {
+	ArrayList<int[]> paareAL = Erdosreyni.nehmePaare(r, n, p);
 	int[][] paareA = new int[paareAL.size()][2];
 
 	for (int i = 0; i < paareAL.size(); i++) {
@@ -59,13 +60,12 @@ public class Zufallsgraph {
     // p ist die Wahrscheinlichkeit, daß je ein Paar von Knoten eine
     // Kante trägt. Sobald das Object erzeugt wird, bauen den Graph
     // auf.
-    public static Graph mache(int n, double p) {
-	ArrayList<int[]> paare = nehmePaare(n, p);
+    public static Graph mache(Random r, int n, double p) {
+	ArrayList<int[]> paare = nehmePaare(r, n, p);
 
 	int[][] paareArray = Liste.nehmeArrayListArrayInteger(paare);
 
 	return new Graph(paareArray, n);
-    }
-
-    
+    }    
 }
+

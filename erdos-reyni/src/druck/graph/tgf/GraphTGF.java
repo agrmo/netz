@@ -17,7 +17,7 @@ public class GraphTGF {
 
     // Mache eine TGF-Datei des Graphen, gegeben eine
     // Graph.
-    public static String macheGepheiTGF(Graph g) {
+    public static String macheGephiTGF(Graph g) {
 	StringBuilder sb = new StringBuilder();
 
 	// Zuerst drucken wir alle die Knoten.
